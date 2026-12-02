@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-BASE_ROOT = Path(r"C:\Data_internal_external")
+BASE_ROOT = Path(__file__).resolve().parent
 
 PIPELINES: Dict[Tuple[str, str], Dict[str, Any]] = {
     ("Maharashtra", "Chilling Centre"): {
