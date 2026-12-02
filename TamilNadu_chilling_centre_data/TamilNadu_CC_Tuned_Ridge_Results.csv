@@ -1,0 +1,9 @@
+Milk Type,Metric,Unit,Model MAE,Naive Baseline MAE,Rolling 3M MAE,Rolling 6M MAE,Seasonal Naive MAE,Gain vs Naive (%),CEO SLA Target,Target Status
+COW,N+1,Rs/kg TS,3.54,5.01,8.85,11.72,17.31,29.4,2.0,OVER
+COW,N+2,Rs/kg TS,5.69,10.63,13.49,13.86,20.12,46.5,—,N/A
+COW,N+3,Rs/kg TS,4.02,13.66,14.62,14.98,20.41,70.6,—,N/A
+COW,N+4,Rs/kg TS,5.45,16.72,15.11,13.83,21.75,67.4,—,N/A
+COW,N+5,Rs/kg TS,8.21,18.63,17.02,16.73,23.54,55.9,—,N/A
+COW,N+6,Rs/kg TS,12.1,17.51,16.83,19.23,26.79,30.9,—,N/A
+COW,Q1,Rs/kg TS,3.67,9.7,12.21,12.66,19.19,62.2,5.0,MEETS
+COW,Q2,Rs/kg TS,7.81,17.52,15.93,16.12,23.95,55.4,8.0,MEETS

@@ -1,0 +1,11 @@
+Milk Type,Model,Parameters,2025 Holdout N+1 MAE,2025 Holdout Q1 MAE,2025 Holdout Q2 MAE,Q1 Target,Q2 Target,Target Check Status,Gain Over Naive (Q1),Empirical 80% Residual Margin
+COW,Tuned Ridge (DEV Locked),"Alpha=50.0, Recency=18.0",4.3,4.4,4.07,Target <= 5.00,Target <= 8.00,MEETS BOTH TARGETS,+50.6%,+/- Rs 9.49
+COW,Naive (Repeat),Benchmark,4.66,8.9,16.0,Target <= 5.00,Target <= 8.00,OVER TARGET,Benchmark,N/A
+COW,Rolling 3M Average,Benchmark,8.14,10.72,15.22,Target <= 5.00,Target <= 8.00,OVER TARGET,Benchmark,N/A
+COW,Rolling 6M Average,Benchmark,8.0,10.62,17.69,Target <= 5.00,Target <= 8.00,OVER TARGET,Benchmark,N/A
+COW,Seasonal Naive,Benchmark,16.24,17.26,22.59,Target <= 5.00,Target <= 8.00,OVER TARGET,Benchmark,N/A
+BUFFALO,Tuned Ridge (DEV Locked),"Alpha=20.0, Recency=None",18.59,16.36,10.45,No SLA Target,No SLA Target,No SLA Target,+15.4%,+/- Rs 24.72
+BUFFALO,Naive (Repeat),Benchmark,7.94,19.34,34.51,No SLA Target,No SLA Target,No SLA Target,Benchmark,N/A
+BUFFALO,Rolling 3M Average,Benchmark,16.0,20.41,35.95,No SLA Target,No SLA Target,No SLA Target,Benchmark,N/A
+BUFFALO,Rolling 6M Average,Benchmark,16.22,19.83,38.26,No SLA Target,No SLA Target,No SLA Target,Benchmark,N/A
+BUFFALO,Seasonal Naive,Benchmark,67.39,70.68,61.8,No SLA Target,No SLA Target,No SLA Target,Benchmark,N/A
