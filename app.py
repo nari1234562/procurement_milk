@@ -266,6 +266,7 @@ with tab2:
     fig_hc = px.bar(h_count_df, x="Horizon", y="Feature Count", text="Feature Count", color_discrete_sequence=["#0284c7"], title="Active Features per Horizon")
     fig_hc.update_layout(height=300)
     c_chart.plotly_chart(fig_hc, use_container_width=True)
+    c_chart.dataframe(h_count_df.set_index("Horizon").T, use_container_width=True)
 
     with c_text:
         for h in range(1, 7):
@@ -451,12 +452,37 @@ with tab5:
     ov_mt = ov_df[ov_df["Milk Type"] == sel_milk].copy() if not ov_df.empty and "Milk Type" in ov_df.columns else ov_df.copy()
     wt_mt = wt_df[wt_df["Milk Type"] == sel_milk].copy() if not wt_df.empty and "Milk Type" in wt_df.columns else wt_df.copy()
 
-    r2_col = next((c for c in ov_mt.columns if "r-squared" in c.lower() or "r2" in c.lower()), None)
-    h_ov_col = next((c for c in ov_mt.columns if "horizon" in c.lower()), None)
-    if r2_col and h_ov_col and not ov_mt.empty:
-        fig_r2 = px.bar(ov_mt, x=h_ov_col, y=r2_col, text=ov_mt[r2_col].round(3), title="Model Explanatory Power (R-Squared) by Horizon", color_discrete_sequence=["#0d9488"])
-        fig_r2.update_layout(height=300, yaxis_range=[0, 1])
+    r2_df = pd.DataFrame()
+    try:
+        bt_path = dd.PIPELINES[(sel_state, sel_level)]["dir"] / dd.PIPELINES[(sel_state, sel_level)]["backtest_report"]
+        if bt_path.exists():
+            hd = pd.read_excel(bt_path, sheet_name="Holdout_Forecast_vs_Actual")
+            if "Milk Type" in hd.columns:
+                hd = hd[hd["Milk Type"].str.upper() == sel_milk.upper()]
+            if not hd.empty and "Actual" in hd.columns and "Model Forecast" in hd.columns and "Horizon" in hd.columns:
+                rows_r2 = []
+                for h in ["N+1", "N+2", "N+3", "N+4", "N+5", "N+6"]:
+                    g = hd[hd["Horizon"] == h].dropna(subset=["Actual", "Model Forecast"])
+                    if len(g) >= 2:
+                        ss_res = ((g["Actual"] - g["Model Forecast"]) ** 2).sum()
+                        ss_tot = ((g["Actual"] - g["Actual"].mean()) ** 2).sum()
+                        r2_val = 1.0 - (ss_res / ss_tot) if ss_tot > 0 else 0.0
+                        rows_r2.append({"Horizon": h, "R-Squared": round(float(r2_val), 3)})
+                r2_df = pd.DataFrame(rows_r2)
+    except Exception:
+        r2_df = pd.DataFrame()
+
+    if not r2_df.empty:
+        fig_r2 = px.bar(r2_df, x="Horizon", y="R-Squared", text=r2_df["R-Squared"].round(3), title="Model Explanatory Power (R² on Actual vs Forecast Price) by Horizon", color_discrete_sequence=["#0d9488"])
+        fig_r2.update_layout(height=300, yaxis_range=[min(0, float(r2_df["R-Squared"].min()) - 0.1), 1])
         st.plotly_chart(fig_r2, use_container_width=True)
+    else:
+        r2_col = next((c for c in ov_mt.columns if "r-squared" in c.lower() or "r2" in c.lower()), None)
+        h_ov_col = next((c for c in ov_mt.columns if "horizon" in c.lower()), None)
+        if r2_col and h_ov_col and not ov_mt.empty:
+            fig_r2 = px.bar(ov_mt, x=h_ov_col, y=r2_col, text=ov_mt[r2_col].round(3), title="Model Explanatory Power (R² on Price Change Δ) by Horizon", color_discrete_sequence=["#0d9488"])
+            fig_r2.update_layout(height=300, yaxis_range=[0, 1])
+            st.plotly_chart(fig_r2, use_container_width=True)
 
     if not wt_mt.empty and "Weight" in wt_mt.columns:
         h_wt_col = next((c for c in wt_mt.columns if "horizon" in c.lower()), None)
